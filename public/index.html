@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f36b21">
+  <title>FoodExpress | Fresh food, fast delivery</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" onclick="showHome(); return false;">
+      <span class="brand-mark">🍔</span>
+      <span>Food<span class="brand-accent">Express</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <button class="nav-button active" id="homeNav" onclick="showHome()">Home</button>
+      <button class="nav-button" onclick="showCart()">My Cart <span class="cart-count" id="cartCount">0</span></button>
+      <button class="nav-button" onclick="showTrackOrder()">Track Order</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="homeSection">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">GOOD FOOD. GOOD MOOD.</p>
+          <h1>Your favourites,<br><span>delivered fresh.</span></h1>
+          <p>Choose a restaurant, pick your favourites and enjoy every bite.</p>
+          <button class="primary-button" onclick="document.getElementById('restaurants').scrollIntoView({behavior:'smooth'})">Explore restaurants <span>→</span></button>
+        </div>
+        <div class="hero-image" role="img" aria-label="Delicious burger and food"></div>
+      </div>
+
+      <div class="section-heading" id="restaurants">
+        <div>
+          <p class="eyebrow">WHAT ARE YOU CRAVING?</p>
+          <h2>Popular restaurants</h2>
+        </div>
+        <span class="muted">Fresh picks for you</span>
+      </div>
+      <div id="restaurantList" class="restaurant-grid">
+        <p class="muted">Loading restaurants...</p>
+      </div>
+    </section>
+
+    <section id="menuSection" class="content-section" hidden>
+      <button class="back-button" onclick="showHome()">← Back to restaurants</button>
+      <div class="section-heading">
+        <div><p class="eyebrow">EXPLORE THE MENU</p><h2 id="restaurantName">Restaurant menu</h2></div>
+      </div>
+      <div id="menuList" class="menu-grid"></div>
+    </section>
+
+    <section id="cartSection" class="content-section" hidden>
+      <div class="section-heading"><div><p class="eyebrow">ALMOST THERE</p><h2>Your shopping cart</h2></div></div>
+      <div class="checkout-layout">
+        <div class="panel">
+          <div id="cartItems"></div>
+          <div id="emptyCart" class="empty-state" hidden><div class="empty-icon">🛒</div><h3>Your cart is empty</h3><p>Add something delicious from a restaurant.</p><button class="primary-button" onclick="showHome()">Browse restaurants</button></div>
+        </div>
+        <aside class="panel summary-panel">
+          <h3>Order summary</h3>
+          <div class="summary-line"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+          <div class="summary-line"><span>Delivery</span><strong>Free</strong></div>
+          <div class="summary-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+          <label for="address">Delivery address</label>
+          <textarea id="address" placeholder="House / Flat, street, area, city, PIN code"></textarea>
+          <button class="primary-button full-width" id="placeOrderButton" onclick="placeOrder()">Place order</button>
+          <p class="small-note">Demo project: no real payment is collected.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="confirmationSection" class="content-section" hidden>
+      <div class="confirmation-card">
+        <div class="success-icon">✓</div>
+        <p class="eyebrow">ORDER CONFIRMED</p>
+        <h2>Your food is on its way!</h2>
+        <p class="muted">Thanks for ordering with FoodExpress.</p>
+        <div id="orderDetails" class="order-details"></div>
+        <button class="primary-button" onclick="showHome()">Continue shopping</button>
+      </div>
+    </section>
+
+    <section id="trackingSection" class="content-section" hidden>
+      <div class="tracking-card">
+        <p class="eyebrow">WE'VE GOT YOU</p>
+        <h2>Track your order</h2>
+        <p class="muted">Enter the Order ID shown after checkout.</p>
+        <form id="trackingForm">
+          <input type="number" min="101" id="orderId" placeholder="Example: 101" required>
+          <button class="primary-button" type="submit">Find order</button>
+        </form>
+        <div id="trackingResult" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>🍔 FoodExpress</span><span>Made for learning Node.js · Demo ordering only</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/public/app.js"></script>
+</body>
+</html>
